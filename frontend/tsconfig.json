@@ -1,4 +1,11 @@
 {
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force"
+  },
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },

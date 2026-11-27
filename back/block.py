@@ -55,7 +55,7 @@ class MyTx(ITransaction):
 
     def get_tx_id(self):
         return self.tx_id
-
+# Чатик пусть проверит
 class MyBlock(IBlock):
     def calculate_hash(self):
         data = self.to_dict()
