@@ -1,7 +1,15 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-})
+  // Собранный сайт кладём в backend/web: его раздаёт node.py, и папка хранится в git
+  // (frontend/dist указан в .gitignore, поэтому раньше сайт пропадал после клонирования).
+  build: {
+    outDir: "../backend/web",
+    emptyOutDir: true,
+  },
+  // В режиме разработки (npm run dev) запросы /api проксируются на полный узел (node.py, порт 8000)
+  server: {
+    port: 5173,
+    proxy: { "/api": "http://127.0.0.1:8000" },
+  },
+});
